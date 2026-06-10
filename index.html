@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DDOS PANEL MULTI</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #ffffff; /* 完全な白背景 */
+            color: #000000;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        /* 🟣 絶妙な間隔に調整した、紫色のサイバーアート文字 */
+        .ddos-logo {
+            color: #a812ff; /* 鮮やかな紫色 */
+            font-family: "Courier New", Courier, monospace;
+            font-weight: bold;
+            font-size: 15px;
+            line-height: 1.3;
+            white-space: pre;
+            margin-bottom: 25px;
+            text-align: center;
+            user-select: none;
+            text-shadow: 0 0 6px rgba(168, 18, 255, 0.4);
+        }
+
+        /* 空白をしっかりあけた区切り線 ----- */
+        .divider {
+            width: 100%;
+            max-width: 480px;
+            color: #000000;
+            letter-spacing: 14px;
+            font-size: 22px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 30px;
+            user-select: none;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        /* ページ切り替え用のナビゲーションコンテナ */
+        .nav-container {
+            width: 100%;
+            max-width: 480px;
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .nav-btn {
+            flex: 1;
+            height: 40px;
+            background-color: #f0f0f0;
+            border: 1px solid #cccccc;
+            border-radius: 8px;
+            color: #333333;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            outline: none;
+            transition: all 0.2s ease;
+        }
+
+        .nav-btn.active {
+            background-color: #4a148c; /* アクティブ時は紫ボタン */
+            color: #ffffff;
+            border-color: #4a148c;
+            box-shadow: 0 2px 8px rgba(74, 20, 140, 0.3);
+        }
+
+        /* 各ページのコンテンツエリア（デフォルトで非表示、activeクラスで表示） */
+        .page-content {
+            display: none;
+            width: 100%;
+            max-width: 480px;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .page-content.active {
+            display: flex;
+        }
+
+        /* 黒い角丸共通ボックス（入力用・表示用共通） */
+        .black-box-container {
+            width: 100%;
+            margin-bottom: 30px;
+        }
+
+        .black-box-input, .black-box-display {
+            width: 100%;
+            background-color: #000000; /* 真っ黒 */
+            border-radius: 16px; /* しっかりした角丸 */
+            border: none;
+            padding: 20px;
+            color: #ffffff; /* 文字は白 */
+            font-size: 16px;
+            font-family: inherit;
+            outline: none;
+            box-shadow: inset 0 2px 8px rgba(255, 255, 255, 0.05);
+        }
+
+        .black-box-input {
+            height: 160px;
+            resize: none;
+        }
+
+        .black-box-input::placeholder {
+            color: #444444;
+        }
+
+        /* アカウント用の一行入力フォーム */
+        .black-box-single {
+            width: 100%;
+            height: 55px;
+            background-color: #000000;
+            border-radius: 16px;
+            border: none;
+            padding: 0 20px;
+            color: #ffffff;
+            font-size: 16px;
+            outline: none;
+            box-shadow: inset 0 2px 8px rgba(255, 255, 255, 0.05);
+        }
+
+        .black-box-single::placeholder {
+            color: #444444;
+        }
+
+        /* 紫色の角丸 ＋ ピンク発光文字のATTACKボタン */
+        .attack-btn-container {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+
+        .attack-btn {
+            width: 250px;
+            height: 54px;
+            background-color: #4a148c;
+            border: none;
+            border-radius: 14px;
+            color: #ff4081;
+            font-size: 22px;
+            font-weight: 900;
+            letter-spacing: 4px;
+            cursor: pointer;
+            outline: none;
+            text-shadow: 0 0 6px #ff4081, 0 0 12px #ff4081;
+            box-shadow: 0 4px 15px rgba(255, 64, 129, 0.4);
+            transition: all 0.1s ease;
+        }
+
+        .attack-btn:active {
+            transform: scale(0.97);
+            box-shadow: 0 2px 8px rgba(255, 64, 129, 0.6);
+        }
+
+        /* 2ページ目・3ページ目用のアート文字装飾 */
+        .sub-logo {
+            color: #a812ff;
+            font-family: "Courier New", Courier, monospace;
+            font-weight: bold;
+            font-size: 13px;
+            line-height: 1.3;
+            white-space: pre;
+            margin-bottom: 25px;
+            text-align: center;
+            user-select: none;
+            text-shadow: 0 0 4px rgba(168, 18, 255, 0.3);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ddos-logo">■■#|/   ■■#|/   /###€€\   /###€€\
+■  \ \  ■  \ \  |/   \|   |/    \
+■   | | ■   | | ||   ||   \###€€\
+■  / /  ■  / /  |\   /|        \ \
+■■#|//  ■■#|//   \###€/    \###€/</div>
+
+    <div class="divider">-----------------------------------</div>
+
+    <div class="nav-container">
+        <button class="nav-btn active" onclick="switchPage('page1')">DDOS</button>
+        <button class="nav-btn" onclick="switchPage('page2')">DDOS console</button>
+        <button class="nav-btn" onclick="switchPage('page3')">account tracking</button>
+    </div>
+
+    ---
+
+    <div id="page1" class="page-content active">
+        <div class="black-box-container">
+            <textarea class="black-box-input" placeholder="ここにプラントを記述..."></textarea>
+        </div>
+        <div class="attack-btn-container">
+            <button class="attack-btn">ATTACK</button>
+        </div>
+    </div>
+
+    <div id="page2" class="page-content">
+        <div class="sub-logo">/###€€\  /###€€\  |#|   |#|  /###€€\  |#|      |####€€\
+|/       |/   \|  |#|   |#|  |/       |#|      |#|     
+||       ||   ||  |#\   /#|  ||       |#|      |####€€\
+|\       |\   /|   \#\ /#/   |\       |#|      |#|     
+\###€€/  \###€/     \###/     \###€€/  |####€€/ |####€€/</div>
+        <div class="black-box-container">
+            <div class="black-box-display" style="height: 200px; font-family: monospace; font-size: 13px; color: #00ff00; overflow-y: auto;">
+                [system] console initialized...<br>
+                [system] ready for plant description...
+            </div>
+        </div>
+    </div>
+
+    <div id="page3" class="page-content">
+        <div class="sub-logo">|#|  |####€€\  /###€€\  |####€€/  |#|  |#|/###\  |####€€\   /###€€\  |#\ /#|
+|#|  |#|        |/        |#|       |#|  |##/  \#\ |#|  |#|  |/   \|  |#\ /#|
+|#|  |####€€\   \###€€\   |#|       |#|  |#|    |#| |####€€/   |####€€|  |#|#|#|
+|#|        |#|        \|  |#|       |#|  |#\    /#| |#\ \      |#|  |#|  |#|#|#|
+|#|  |####€€/   \###€€/   |#|       |#|  |#|####/  |#|  \ \    |#|  |#|  |/ \/|</div>
+        <div class="black-box-container">
+            <input type="text" class="black-box-single" placeholder="instagram IDを入力してください...">
+        </div>
+    </div>
+
+    <script>
+        // ボタンを押したときにページ表示を切り替えるJavaScriptコード
+        function switchPage(pageId) {
+            // すべてのコンテンツを一旦非表示にする
+            document.querySelectorAll('.page-content').forEach(page => {
+                page.classList.remove('active');
+            });
+            // すべてのナビゲーションボタンのアクティブ状態を解除
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // 対象のページとボタンだけをアクティブ（表示状態）にする
+            document.getElementById(pageId).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+    </script>
+
+</body>
+</html>
